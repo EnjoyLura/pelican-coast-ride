@@ -125,6 +125,9 @@ for(let i=0;i<39;i++)add('waves','path',{d:'M'+(i*391%1400)+' '+(431+i*67%101)+'
 const layers=[['skyline','clouds',8],['distant','coast',22],['sea','waves',65],['lane','road',470],['plants','grass',575]]
 function resize(){
  const h=Math.max(760,660*innerHeight/innerWidth),w=h*innerWidth/innerHeight
+ const extra=h-760
+ tr($('sun'),'translate('+(-Math.min(160,extra*.4))+' '+(-extra*.35)+')')
+ tr($('highCloud'),'translate(304 '+(-88-extra*.2)+') scale(.8)')
  $('scene').setAttribute('viewBox',[600-w/2,370-h/2,w,h].join(' '))
  for(const [id,art] of layers){
   $(id).replaceChildren()
