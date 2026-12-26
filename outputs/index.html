@@ -139,7 +139,7 @@ window.onresize=resize
 function leg(id,a,bob){
  const x=589+48*cos(a),y=533+48*sin(a), hip=id==='near'?527:548
  const dx=x-10-hip,dy=y-18-293-bob,d=Math.hypot(dx,dy)
- const k=Math.sqrt(Math.max(0,137*137-d*d))/d
+ const k=Math.sqrt(Math.max(0,141*141-d*d/4))/d
  const line='M'+hip+' '+(293+bob)+'L'+(hip+dx/2+k*dy)+' '+(293+bob+dy/2-k*dx)+'L'+(x-10)+' '+(y-18)
  const [outer,inner,foot]=$(id).children
  for(const p of [outer,inner])p.setAttribute('d',line)
@@ -178,5 +178,6 @@ onkeydown=e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)button.click(
 draw(0);requestAnimationFrameIfRunning()
 </script>
 </html>
+
 
 
