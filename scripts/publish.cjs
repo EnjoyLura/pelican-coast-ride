@@ -22,13 +22,14 @@ async function api(path,method='GET',data){
  }
  if(git('remote','get-url','origin')!==remote)throw Error('Unexpected remote')
  git('push','-u','origin','main')
- const sha=git('rev-parse','HEAD')
+ const sha=git('subtree','split','--prefix=outputs')
+ git('push','origin',sha+':refs/heads/gh-pages')
  let pages
  try{pages=await api(path+'/pages')}catch(e){
    if(!e.message.includes('404'))throw e
-   pages=await api(path+'/pages','POST',{source:{branch:'main',path:'/'}})
+   pages=await api(path+'/pages','POST',{source:{branch:'gh-pages',path:'/'}})
  }
- const url=pages.html_url+'outputs/?v='+sha.slice(0,10)
+ const url=pages.html_url+'?v='+sha.slice(0,10)
  console.log(url)
  for(let i=0;i<45;i++){
    try{
@@ -42,3 +43,4 @@ async function api(path,method='GET',data){
  }
  throw Error('Pages build or SHA-256 verification incomplete')
 })().catch(e=>{console.error(e.message);process.exitCode=1})
+
